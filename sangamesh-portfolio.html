@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sangamesh — Digital Marketing Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0a0a;
+    --ink2: #3a3a3a;
+    --ink3: #7a7a7a;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --accent: #e8531a;
+    --accent2: #1a3de8;
+    --green: #1a9e60;
+    --border: rgba(10,10,10,0.1);
+    --border2: rgba(10,10,10,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--ink2); text-decoration: none;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink); color: #fff !important;
+    padding: 0.5rem 1.2rem; border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -5%;
+    width: 55%; height: 110%;
+    background: linear-gradient(135deg, #fff8f4 0%, #ffeee5 60%, #fff 100%);
+    border-radius: 40px;
+    z-index: 0;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    background: rgba(232,83,26,0.08);
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  h1 .line-accent { color: var(--accent); display: block; }
+  h1 .line-sub {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 400; color: var(--ink2);
+    font-family: 'DM Sans', sans-serif;
+    font-style: italic; display: block;
+    margin-top: 0.3rem;
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--ink2);
+    font-weight: 300; max-width: 480px;
+    margin-bottom: 2.5rem; line-height: 1.75;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--ink); color: #fff;
+    padding: 0.85rem 2rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; transition: all 0.25s;
+    border: 2px solid var(--ink);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; color: var(--ink);
+    padding: 0.85rem 2rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; transition: all 0.25s;
+    border: 2px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+  /* HERO STATS */
+  .hero-right { position: relative; z-index: 1; }
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 1.5rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .stat-card.accent-card { background: var(--ink); color: #fff; }
+  .stat-card.accent-card .stat-label { color: rgba(255,255,255,0.55); }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.6rem; font-weight: 800;
+    line-height: 1; margin-bottom: 0.3rem;
+    letter-spacing: -0.04em;
+  }
+  .stat-num .stat-unit { font-size: 1.4rem; }
+  .accent-card .stat-num { color: var(--accent); }
+  .stat-label { font-size: 0.82rem; color: var(--ink3); font-weight: 400; }
+  .stat-card.wide-card {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 1.5rem;
+    background: linear-gradient(135deg, #1a3de8 0%, #0d27a8 100%);
+    color: #fff;
+  }
+  .stat-card.wide-card .stat-label { color: rgba(255,255,255,0.6); }
+  .stat-card.wide-card .stat-num { color: #fff; }
+  .wide-divider { width: 1px; height: 50px; background: rgba(255,255,255,0.2); }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--ink2); font-weight: 300;
+    max-width: 540px; line-height: 1.75;
+  }
+
+  /* SERVICES */
+  .services { background: #fff; }
+  .services-header { margin-bottom: 3.5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card {
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    transition: all 0.25s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { border-color: transparent; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: rgba(232,83,26,0.08);
+    border-radius: 12px; display: flex;
+    align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.4rem;
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .service-desc { font-size: 0.88rem; color: var(--ink2); line-height: 1.7; }
+  .service-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 1rem; }
+  .tag {
+    font-size: 0.72rem; font-weight: 500;
+    background: var(--paper); color: var(--ink2);
+    padding: 0.25rem 0.65rem; border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+
+  /* RESULTS */
+  .results { background: var(--ink); color: #fff; }
+  .results .section-eyebrow { color: var(--accent); }
+  .results .section-title { color: #fff; }
+  .results .section-sub { color: rgba(255,255,255,0.55); }
+  .results-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; overflow: hidden;
+    margin-top: 3.5rem;
+  }
+  .result-item { background: var(--ink); padding: 2.5rem 2rem; }
+  .result-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem; font-weight: 800;
+    line-height: 1; color: var(--accent);
+    letter-spacing: -0.04em;
+    margin-bottom: 0.5rem;
+  }
+  .result-label { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+  .result-label strong { display: block; color: #fff; font-weight: 500; font-size: 1rem; margin-bottom: 0.25rem; }
+
+  /* SKILLS */
+  .skills { background: var(--paper); }
+  .skills-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; margin-top: 3.5rem; align-items: start; }
+  .skill-category { margin-bottom: 2rem; }
+  .skill-cat-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .skill-bars { display: flex; flex-direction: column; gap: 0.75rem; }
+  .skill-bar-row { display: flex; align-items: center; gap: 1rem; }
+  .skill-name { font-size: 0.88rem; min-width: 140px; font-weight: 500; }
+  .skill-track {
+    flex: 1; height: 6px;
+    background: rgba(10,10,10,0.08);
+    border-radius: 100px; overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%; border-radius: 100px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: fillBar 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes fillBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .skill-pct { font-size: 0.78rem; color: var(--ink3); min-width: 36px; text-align: right; }
+  .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .tool-chip {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 0.65rem 0.9rem;
+    font-size: 0.82rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .tool-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .tool-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  /* EXPERIENCE */
+  .experience { background: #fff; }
+  .exp-timeline { margin-top: 3.5rem; position: relative; }
+  .exp-timeline::before {
+    content: ''; position: absolute;
+    left: 140px; top: 0; bottom: 0; width: 1px;
+    background: var(--border);
+  }
+  .exp-item { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; margin-bottom: 3rem; }
+  .exp-date {
+    font-size: 0.8rem; color: var(--ink3);
+    text-align: right; padding-right: 2rem;
+    padding-top: 0.25rem; line-height: 1.5;
+  }
+  .exp-date strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.85rem; }
+  .exp-content { padding-left: 2rem; position: relative; }
+  .exp-content::before {
+    content: ''; position: absolute;
+    left: -5px; top: 8px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .exp-company {
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.3rem;
+  }
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .exp-highlights { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-highlights li {
+    font-size: 0.88rem; color: var(--ink2);
+    display: flex; gap: 0.75rem; align-items: flex-start;
+  }
+  .exp-highlights li::before {
+    content: '→'; color: var(--accent);
+    flex-shrink: 0; font-size: 0.85rem; margin-top: 0.05rem;
+  }
+  .exp-highlight-stat { font-weight: 600; color: var(--ink); }
+
+  /* CERTS */
+  .certs { background: var(--paper); }
+  .certs-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 3rem; }
+  .cert-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.25rem;
+    text-align: center; transition: all 0.2s;
+  }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(232,83,26,0.1); }
+  .cert-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .cert-name { font-size: 0.78rem; font-weight: 600; line-height: 1.4; }
+  .cert-org { font-size: 0.7rem; color: var(--ink3); margin-top: 0.2rem; }
+
+  /* CONTACT */
+  .contact { background: var(--ink); color: #fff; text-align: center; }
+  .contact .section-title { color: #fff; font-size: clamp(2.5rem, 5vw, 4rem); }
+  .contact .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto 3rem; max-width: 480px; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.5rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 500;
+    text-decoration: none; transition: all 0.25s;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+  .contact-link.primary-link { background: var(--accent); border-color: var(--accent); }
+  .contact-link.primary-link:hover { background: #d44615; }
+  .footer-note { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 3rem; gap: 3rem; }
+    .hero::before { display: none; }
+    section { padding: 4rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .skills-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    .exp-timeline::before { left: 0; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-date { text-align: left; padding-right: 0; padding-left: 1.5rem; }
+    .exp-content { padding-left: 1.5rem; }
+    .certs-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>.</span>Sangamesh</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Available for freelance work</div>
+    <h1>
+      I grow brands<br>
+      <span class="line-accent">with data-driven</span>
+      <span class="line-sub">digital marketing</span>
+    </h1>
+    <p class="hero-desc">
+      3+ years turning clicks into clients and traffic into revenue. Specialising in Google Ads, Meta Ads & SEO for B2B, B2C & D2C brands — including international markets.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Let's work together →</a>
+      <a href="#results" class="btn-secondary">See my results</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stats-grid">
+      <div class="stat-card accent-card">
+        <div class="stat-num"><span class="stat-unit">+</span>30<span class="stat-unit">%</span></div>
+        <div class="stat-label">Organic traffic growth</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">300<span class="stat-unit">+</span></div>
+        <div class="stat-label">Qualified leads generated</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">22<span class="stat-unit">%</span></div>
+        <div class="stat-label">ROAS improvement (Paid Ads)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">27<span class="stat-unit">%</span></div>
+        <div class="stat-label">Avg email open rate</div>
+      </div>
+      <div class="stat-card wide-card">
+        <div>
+          <div class="stat-num">3<span class="stat-unit">yrs</span></div>
+          <div class="stat-label">Across B2B · B2C · D2C</div>
+        </div>
+        <div class="wide-divider"></div>
+        <div>
+          <div class="stat-num">3k<span class="stat-unit">+</span></div>
+          <div class="stat-label">B2B prospect database built</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="section-eyebrow">What I do</div>
+    <h2 class="section-title">Services built for<br>measurable growth</h2>
+    <p class="section-sub">Every engagement is focused on one thing: results you can see in your analytics dashboard.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-title">Paid Ads (Google & Meta)</div>
+      <p class="service-desc">Full-funnel campaign strategy, audience targeting, creative direction, and relentless optimisation. I make every rupee work harder.</p>
+      <div class="service-tags">
+        <span class="tag">Search Ads</span>
+        <span class="tag">Display</span>
+        <span class="tag">Retargeting</span>
+        <span class="tag">Lead Gen</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
+      <div class="service-title">SEO (Full-Stack)</div>
+      <p class="service-desc">Technical audits, on-page optimisation, link building & local SEO. Built to rank for the keywords your buyers actually search.</p>
+      <div class="service-tags">
+        <span class="tag">On-Page</span>
+        <span class="tag">Technical</span>
+        <span class="tag">Local SEO</span>
+        <span class="tag">GEO</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📈</div>
+      <div class="service-title">Performance Analytics</div>
+      <p class="service-desc">GA4 setup, conversion tracking, SEMrush reporting & monthly dashboards that show exactly what's working and what's not.</p>
+      <div class="service-tags">
+        <span class="tag">GA4</span>
+        <span class="tag">GTM</span>
+        <span class="tag">SEMrush</span>
+        <span class="tag">Reporting</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧲</div>
+      <div class="service-title">B2B Lead Generation</div>
+      <p class="service-desc">LinkedIn Sales Navigator, prospect database building, and targeted outreach systems that fill your pipeline with qualified leads.</p>
+      <div class="service-tags">
+        <span class="tag">LinkedIn</span>
+        <span class="tag">Outreach</span>
+        <span class="tag">Database</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✉️</div>
+      <div class="service-title">Email Marketing</div>
+      <p class="service-desc">Segmentation, automation sequences, and copy that converts — with a track record of 27%+ open rates. Built on Mailchimp or Zoho.</p>
+      <div class="service-tags">
+        <span class="tag">Automation</span>
+        <span class="tag">Mailchimp</span>
+        <span class="tag">Zoho</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📝</div>
+      <div class="service-title">Content & Conversion</div>
+      <p class="service-desc">Landing page strategy, CRO analysis, and content calendars that increase engagement. 20% lift in conversion rates on average.</p>
+      <div class="service-tags">
+        <span class="tag">CRO</span>
+        <span class="tag">Content Strategy</span>
+        <span class="tag">WordPress</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="section-eyebrow">Proven impact</div>
+  <h2 class="section-title">Numbers don't lie</h2>
+  <p class="section-sub">Real results from real campaigns, across international B2B, B2C & D2C markets.</p>
+  <div class="results-grid">
+    <div class="result-item">
+      <div class="result-num">30%</div>
+      <div class="result-label">
+        <strong>Organic Traffic</strong>
+        Increased via full SEO improvements — technical, on-page, local & content
+      </div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">70%</div>
+      <div class="result-label">
+        <strong>Lead Gen Growth</strong>
+        Through optimised Google Ads & Meta Ads campaign strategy
+      </div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">22%</div>
+      <div class="result-label">
+        <strong>ROAS Improvement</strong>
+        Better targeting, creative testing, and continuous bid optimisation
+      </div>
+    </div>
+    <div class="result-item">
+      <div class="result-num">35%</div>
+      <div class="result-label">
+        <strong>Content Engagement</strong>
+        Across websites & social via structured content planning
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-eyebrow">Expertise</div>
+  <h2 class="section-title">Skills & toolkit</h2>
+  <div class="skills-layout">
+    <div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Core Skills</div>
+        <div class="skill-bars">
+          <div class="skill-bar-row">
+            <span class="skill-name">Google Ads</span>
+            <div class="skill-track"><div class="skill-fill" style="width:95%;--delay:0.1s"></div></div>
+            <span class="skill-pct">95%</span>
+          </div>
+          <div class="skill-bar-row">
+            <span class="skill-name">Meta Ads</span>
+            <div class="skill-track"><div class="skill-fill" style="width:92%;--delay:0.2s"></div></div>
+            <span class="skill-pct">92%</span>
+          </div>
+          <div class="skill-bar-row">
+            <span class="skill-name">SEO (All types)</span>
+            <div class="skill-track"><div class="skill-fill" style="width:90%;--delay:0.3s"></div></div>
+            <span class="skill-pct">90%</span>
+          </div>
+          <div class="skill-bar-row">
+            <span class="skill-name">Analytics & GA4</span>
+            <div class="skill-track"><div class="skill-fill" style="width:88%;--delay:0.4s"></div></div>
+            <span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-bar-row">
+            <span class="skill-name">Email Marketing</span>
+            <div class="skill-track"><div class="skill-fill" style="width:85%;--delay:0.5s"></div></div>
+            <span class="skill-pct">85%</span>
+          </div>
+          <div class="skill-bar-row">
+            <span class="skill-name">CRO & Landing Pages</span>
+            <div class="skill-track"><div class="skill-fill" style="width:82%;--delay:0.6s"></div></div>
+            <span class="skill-pct">82%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-cat-title">Tools & Platforms</div>
+      <div class="tools-grid">
+        <div class="tool-chip"><div class="tool-dot"></div>Google Ads</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Meta Business</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Google Analytics 4</div>
+        <div class="tool-chip"><div class="tool-dot"></div>SEMrush</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Ahrefs</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Search Console</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Google Tag Manager</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Meta Pixel</div>
+        <div class="tool-chip"><div class="tool-dot"></div>WordPress</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Mailchimp</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Zoho Campaigns</div>
+        <div class="tool-chip"><div class="tool-dot"></div>LinkedIn Navigator</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Canva</div>
+        <div class="tool-chip"><div class="tool-dot"></div>Ubersuggest</div>
+        <div class="tool-chip"><div class="tool-dot"></div>LLM Tools / GEO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-eyebrow">Career timeline</div>
+  <h2 class="section-title">3 years. 3 companies.<br>1 obsession.</h2>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-date">
+        <strong>Apr 2025</strong>
+        Present
+      </div>
+      <div class="exp-content">
+        <div class="exp-company">MWT Technologies — Kochi, India</div>
+        <div class="exp-role">Digital Marketing Specialist</div>
+        <ul class="exp-highlights">
+          <li>Grew organic traffic by <span class="exp-highlight-stat">30%</span> via keyword targeting, on-page SEO & content strategy for B2B & B2C clients</li>
+          <li>Managed Google & Meta Ads campaigns generating <span class="exp-highlight-stat">300+ qualified leads</span> with <span class="exp-highlight-stat">22% ROAS improvement</span></li>
+          <li>Built & maintained a B2B prospect database of <span class="exp-highlight-stat">3,000+ contacts</span> through research & qualification</li>
+          <li>Email campaigns with <span class="exp-highlight-stat">27% average open rate</span> via audience segmentation & timing</li>
+          <li>Improved landing page conversion rates by <span class="exp-highlight-stat">20%</span> through user behaviour analysis & CRO</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">
+        <strong>Apr 2024</strong>
+        Mar 2025
+      </div>
+      <div class="exp-content">
+        <div class="exp-company">JVYAM Cloud Soft Tech (Oryon) — Madurai</div>
+        <div class="exp-role">Digital Marketing Executive</div>
+        <ul class="exp-highlights">
+          <li>Worked on multiple international brands across B2B, B2C & D2C, including <span class="exp-highlight-stat">Singapore-based clients</span></li>
+          <li>Achieved <span class="exp-highlight-stat">25% website traffic growth</span> in 6 months through SEO & content optimisation</li>
+          <li>Supported <span class="exp-highlight-stat">70% growth in lead generation</span> via Google Ads & Meta Ads optimisation</li>
+          <li>Tracked campaign performance using GA4 & SEMrush for continuous strategy improvement</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">
+        <strong>Nov 2022</strong>
+        Dec 2023
+      </div>
+      <div class="exp-content">
+        <div class="exp-company">Non Vee Foods Private Limited — Tamil Nadu</div>
+        <div class="exp-role">Digital Marketing Executive</div>
+        <ul class="exp-highlights">
+          <li>Managed multiple brand websites & social platforms for restaurant & franchise operations</li>
+          <li>Handled complete SEO — on-page, off-page, technical & local optimisation</li>
+          <li>Executed Meta Ads, influencer marketing & paid collaborations to grow reach</li>
+          <li>Built & maintained WordPress websites with full SEO structure & performance focus</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="certs">
+  <div class="section-eyebrow">Credentials</div>
+  <h2 class="section-title">Certified & verified</h2>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-name">Google Ads Certified</div>
+      <div class="cert-org">Google</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div class="cert-name">Google Analytics Certified</div>
+      <div class="cert-org">Google</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💡</div>
+      <div class="cert-name">HubSpot Content Marketing</div>
+      <div class="cert-org">HubSpot Academy</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔗</div>
+      <div class="cert-name">LinkedIn Marketing Solutions</div>
+      <div class="cert-org">LinkedIn</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔍</div>
+      <div class="cert-name">SEMrush Certification</div>
+      <div class="cert-org">SEMrush Academy</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-eyebrow">Get in touch</div>
+  <h2 class="section-title">Let's grow<br>your brand.</h2>
+  <p class="section-sub">Open to freelance projects, performance marketing retainers, and international collaborations.</p>
+  <div class="contact-links">
+    <a href="mailto:sangamesh0502@gmail.com" class="contact-link primary-link">✉ sangamesh0502@gmail.com</a>
+    <a href="https://www.linkedin.com/in/sangamesh-digital-marketer/" class="contact-link" target="_blank">🔗 LinkedIn Profile</a>
+    <a href="tel:+917538836709" class="contact-link">📞 +91 75388 36709</a>
+  </div>
+  <p class="footer-note">Based in Kochi, India · Available for remote & international projects · © 2026 Sangamesh</p>
+</section>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.stat-card, .service-card, .result-item, .cert-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
